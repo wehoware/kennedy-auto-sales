@@ -5458,6 +5458,57 @@ a.contact-card-value:hover { text-decoration: underline; text-underline-offset: 
   height: 4px;
   background: repeating-linear-gradient(90deg, #b91c1c 0 14px, #ffffff 14px 28px);
 }
+/* Offer section on homepage */
+.offer-section {
+  position: relative;
+  padding: 4.5rem 1.5rem;
+  background: linear-gradient(160deg, rgba(10,45,80,0.94), rgba(14,116,144,0.8));
+  overflow: hidden;
+}
+.offer-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.14) 1.5px, transparent 1.6px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+.offer-section-inner {
+  position: relative;
+  max-width: 1050px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.offer-section-img img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+}
+.offer-eyebrow { color: #a5f3fc; }
+.offer-title { color: #fff; }
+.offer-sub { color: rgba(255,255,255,0.78); }
+.offer-note { color: rgba(255,255,255,0.6); font-size: 0.85rem; margin-top: -0.5rem; }
+.offer-section-actions { display: flex; gap: 0.8rem; margin-top: 1.6rem; flex-wrap: wrap; }
+.offer-cta-btn {
+  text-decoration: none;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-size: 0.9rem; font-weight: 700;
+  background: #fff;
+  color: var(--ink);
+}
+.offer-cta-btn:hover { opacity: 0.9; }
+.offer-cta-btn.offer-cta-call { background: #16a34a; color: #fff; }
+@media (max-width: 820px) {
+  .offer-section-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .offer-section-img { max-width: 420px; margin: 0 auto; }
+}
+
 /* Offer popup */
 .offer-overlay {
   position: fixed; inset: 0; z-index: 8000;

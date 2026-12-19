@@ -10,6 +10,7 @@ import TradeInEstimator from '../components/TradeInEstimator';
 import HeroPricing from '../components/HeroPricing';
 import EventCard from '../components/EventCard';
 import MobileDragToggle from '../components/MobileDragToggle';
+import OfferSection from '../components/OfferSection';
 import HolidayDeals from '../components/HolidayDeals';
 
 export default function Home() {
@@ -140,6 +141,7 @@ export default function Home() {
       </section>
 
       <BrandShowcase />
+      <OfferSection />
       <HolidayDeals />
       <HomeInventory />
       <FinanceCalculator />
