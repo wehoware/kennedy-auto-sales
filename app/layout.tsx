@@ -4,6 +4,7 @@ import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { SITE_URL } from '../lib/site';
 import JsonLd from '../components/JsonLd';
+import ChristmasSnow from '../components/ChristmasSnow';
 import { autoDealerSchema } from '../lib/seo-schema';
 
 const defaultOgImage = '/assets/2016%20bmw%20330i%20Xdrive/2016%20bmw%20330i%20Xdrive%201.jpeg';
@@ -73,6 +74,7 @@ fbq('track', 'PageView');`}
           <img height="1" width="1" style={{ display: 'none' }} src="https://www.facebook.com/tr?id=1003058359283380&ev=PageView&noscript=1" alt="" />
         </noscript>
         {/* End Meta Pixel Code */}
+        <ChristmasSnow />
         {children}
       </body>
     </html>

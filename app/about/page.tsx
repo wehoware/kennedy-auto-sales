@@ -31,7 +31,6 @@ const values: Value[] = [
   { title: 'Transparency', desc: 'No hidden fees, no surprise charges. What you see is what you pay, always.' },
   { title: 'Quality', desc: 'CARFAX vehicle-history reports are included on our listings, so you know exactly what you\'re buying before you visit.' },
   { title: 'Community', desc: 'Proudly serving Scarborough and the GTA since 2015. We\'re your neighbours, not just a dealership.' },
-  { title: 'Convenience', desc: 'From online payment estimates to trade-in valuations, we make car buying fit your schedule, not the other way around.' },
 ];
 
 export default function AboutPage() {

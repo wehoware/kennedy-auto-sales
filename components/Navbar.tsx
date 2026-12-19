@@ -3,11 +3,20 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ChristmasLights from "./ChristmasLights";
 
 export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
+  const [daysToXmas, setDaysToXmas] = useState<number | null>(null);
+
+  useEffect(() => {
+    const now = new Date();
+    const xmas = new Date(now.getFullYear(), 11, 25);
+    if (now.getTime() > xmas.getTime()) xmas.setFullYear(xmas.getFullYear() + 1);
+    setDaysToXmas(Math.ceil((xmas.getTime() - now.getTime()) / 86400000));
+  }, []);
 
   useEffect(() => {
     const navEl = document.getElementById("navbar");
@@ -15,7 +24,7 @@ export default function Navbar() {
     const onScroll = () => {
       const scrolled = window.scrollY > 80;
       if (navEl) navEl.classList.toggle("scrolled", scrolled);
-      if (headerWrap && isHome) headerWrap.classList.toggle("scrolled", scrolled);
+      if (headerWrap) headerWrap.classList.toggle("scrolled", scrolled);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -40,13 +49,19 @@ export default function Navbar() {
   return (
     <>
       <div className="navbar-header-wrap">
-        {isHome && (
-          <div className="top-banner">
-            <a href="/#holiday-deals" className="top-banner-text">❄ Holiday Specials, limited-time savings on select vehicles</a>
-          </div>
-        )}
+        <div className="top-banner">
+          <a href="/#holiday-deals" className="top-banner-text">
+            ❄ Holiday Specials, limited-time savings on select vehicles
+            {daysToXmas !== null && daysToXmas <= 60 && (
+              <span className="top-banner-countdown">
+                {daysToXmas === 0 ? " · 🎄 Merry Christmas!" : ` · 🎄 ${daysToXmas} days to go`}
+              </span>
+            )}
+          </a>
+        </div>
+        <ChristmasLights />
         <nav className="navbar" id="navbar">
-          <span className="nav-logo" style={isHome ? undefined : { opacity: 1, transform: "none" }}>Kennedy Auto Sales</span>
+          <span className="nav-logo" style={isHome ? undefined : { opacity: 1, transform: "none" }}>🎄 Kennedy Auto Sales</span>
           <div className="nav-links" style={isHome ? undefined : { opacity: 1, transform: "none" }}>
             <Link href="/" className="nav-link">Home</Link>
             <Link href="/inventory" className="nav-link">Inventory <span className="nav-blink-dot" /></Link>
@@ -74,7 +89,7 @@ export default function Navbar() {
 
       <aside className={`mobile-menu ${menuOpen ? "open" : ""}`}>
         <div className="mobile-menu-header">
-          <span className="mobile-menu-logo">Kennedy Auto Sales</span>
+          <span className="mobile-menu-logo">🎄 Kennedy Auto Sales</span>
           <button
             className="mobile-menu-close"
             aria-label="Close menu"

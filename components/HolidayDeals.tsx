@@ -28,7 +28,7 @@ export default function HolidayDeals() {
   return (
     <section className="holiday-deals" id="holiday-deals">
       <div className="holiday-deals-inner">
-        <span className="section-eyebrow holiday-eyebrow">HOLIDAY SPECIALS</span>
+        <span className="section-eyebrow holiday-eyebrow">🎁 HOLIDAY SPECIALS</span>
         <h2 className="section-headline holiday-title">Season Savings<br />On Select Vehicles</h2>
         <p className="section-body holiday-sub">
           Limited-time pricing on hand-picked vehicles, while they last. Tax &amp; licensing extra.

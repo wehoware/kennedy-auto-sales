@@ -11,13 +11,11 @@ import HeroPricing from '../components/HeroPricing';
 import EventCard from '../components/EventCard';
 import MobileDragToggle from '../components/MobileDragToggle';
 import HolidayDeals from '../components/HolidayDeals';
-import ChristmasSnow from '../components/ChristmasSnow';
 
 export default function Home() {
   return (
     <>
       <div className="noise-overlay" />
-      <ChristmasSnow />
 
       {/* Global liquid-glass SVG distortion filter */}
       <svg style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden' }} aria-hidden="true">
