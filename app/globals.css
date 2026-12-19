@@ -5458,7 +5458,59 @@ a.contact-card-value:hover { text-decoration: underline; text-underline-offset: 
   height: 4px;
   background: repeating-linear-gradient(90deg, #b91c1c 0 14px, #ffffff 14px 28px);
 }
-.top-banner-countdown { color: #ffd76a; }
+/* Offer popup */
+.offer-overlay {
+  position: fixed; inset: 0; z-index: 8000;
+  background: rgba(0,0,0,0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem;
+  overflow-y: auto;
+  animation: offer-fade 0.25s ease;
+}
+@keyframes offer-fade { from { opacity: 0; } }
+.offer-modal {
+  position: relative;
+  width: min(92vw, 460px);
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  animation: offer-pop 0.3s ease;
+}
+@keyframes offer-pop { from { transform: scale(0.92) translateY(12px); opacity: 0; } }
+.offer-img { display: block; width: 100%; height: auto; }
+.offer-close {
+  position: absolute; top: 0.6rem; right: 0.6rem; z-index: 2;
+  width: 34px; height: 34px;
+  border: none; border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  font-size: 0.95rem; line-height: 1;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.offer-close:hover { background: rgba(0,0,0,0.75); }
+.offer-actions {
+  display: flex; gap: 0.6rem;
+  padding: 0.8rem;
+}
+.offer-cta {
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  padding: 0.7rem 0.5rem;
+  border-radius: 10px;
+  font-size: 0.85rem; font-weight: 700;
+  background: var(--ink);
+  color: #fff;
+}
+.offer-cta:hover { opacity: 0.88; }
+.offer-cta-call { background: #15803d; }
+@media (prefers-reduced-motion: reduce) {
+  .offer-overlay, .offer-modal { animation: none; }
+}
 
 .holiday-deals {
   position: relative;

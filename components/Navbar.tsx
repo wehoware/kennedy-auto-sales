@@ -9,14 +9,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [menuOpen, setMenuOpen] = useState(false);
-  const [daysToXmas, setDaysToXmas] = useState<number | null>(null);
-
-  useEffect(() => {
-    const now = new Date();
-    const xmas = new Date(now.getFullYear(), 11, 25);
-    if (now.getTime() > xmas.getTime()) xmas.setFullYear(xmas.getFullYear() + 1);
-    setDaysToXmas(Math.ceil((xmas.getTime() - now.getTime()) / 86400000));
-  }, []);
 
   useEffect(() => {
     const navEl = document.getElementById("navbar");
@@ -50,14 +42,7 @@ export default function Navbar() {
     <>
       <div className="navbar-header-wrap">
         <div className="top-banner">
-          <a href="/#holiday-deals" className="top-banner-text">
-            ❄ Holiday Specials, limited-time savings on select vehicles
-            {daysToXmas !== null && daysToXmas <= 60 && (
-              <span className="top-banner-countdown">
-                {daysToXmas === 0 ? " · 🎄 Merry Christmas!" : ` · 🎄 ${daysToXmas} days to go`}
-              </span>
-            )}
-          </a>
+          <a href="/#holiday-deals" className="top-banner-text">❄ Holiday Specials, limited-time savings on select vehicles</a>
         </div>
         <ChristmasLights />
         <nav className="navbar" id="navbar">

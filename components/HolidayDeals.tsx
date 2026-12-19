@@ -16,7 +16,7 @@ export default function HolidayDeals() {
     fetchInventory({ type: "vehicle", limit: 100, sortBy: "created_at", sortOrder: "desc" })
       .then((res) => {
         if (!cancelled) {
-          setDeals(res.data.filter((v) => getVehicleDiscount(v.attributes?.vin, v.price)));
+          setDeals(res.data.filter((v) => getVehicleDiscount(v.attributes?.vin, v.price, v.attributes?.deal_price)));
         }
       })
       .catch(() => {});
@@ -36,7 +36,7 @@ export default function HolidayDeals() {
 
         <div className="holiday-deal-grid">
           {deals.map((v) => {
-            const d = getVehicleDiscount(v.attributes?.vin, v.price)!;
+            const d = getVehicleDiscount(v.attributes?.vin, v.price, v.attributes?.deal_price)!;
             return (
               <Link key={v.id} href={`/inventory/${v.slug}`} className="deal-card glass-card">
                 <div className="deal-card-img">

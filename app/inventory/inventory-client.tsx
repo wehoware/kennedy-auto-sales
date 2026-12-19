@@ -453,7 +453,7 @@ export default function InventoryClient({ initialVehicles, initialError = null }
                     const stock = a?.stock_number || v.sku;
                     const photoCount = v.images?.length || 0;
                     const badges = getVehicleBadges(a?.vin);
-                    const deal = getVehicleDiscount(a?.vin, v.price);
+                    const deal = getVehicleDiscount(a?.vin, v.price, a?.deal_price);
                     const showBadges = a?.carfax_url || a?.certified || a?.as_is || badges?.noAccidents || badges?.oneOwner || badges?.certified || badges?.asIs || badges?.highlights.length || badges?.alerts.length;
                     return (
                       <div key={v.id} className="inv-card glass-card">

@@ -15,11 +15,19 @@ const map = discounts as DiscountMap;
 
 export function getVehicleDiscount(
   vin?: string | null,
-  listPrice?: number | null
+  listPrice?: number | null,
+  feedDealPrice?: string | number | null
 ): ResolvedDiscount | null {
   if (!vin) return null;
   const entry = map[vin.toUpperCase()];
-  if (!entry || typeof entry.dealPrice !== "number" || entry.dealPrice <= 0) return null;
-  const savings = listPrice ? Math.max(0, listPrice - entry.dealPrice) : 0;
-  return { dealPrice: entry.dealPrice, label: entry.label, savings };
+  const feed = typeof feedDealPrice === "string" ? parseFloat(feedDealPrice) : feedDealPrice;
+  const dealPrice =
+    entry && typeof entry.dealPrice === "number" && entry.dealPrice > 0
+      ? entry.dealPrice
+      : feed && feed > 0
+        ? feed
+        : null;
+  if (!dealPrice) return null;
+  const savings = listPrice ? Math.max(0, listPrice - dealPrice) : 0;
+  return { dealPrice, label: entry?.label, savings };
 }

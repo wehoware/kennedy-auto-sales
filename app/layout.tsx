@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { SITE_URL } from '../lib/site';
 import JsonLd from '../components/JsonLd';
 import ChristmasSnow from '../components/ChristmasSnow';
+import OfferPopup from '../components/OfferPopup';
 import { autoDealerSchema } from '../lib/seo-schema';
 
 const defaultOgImage = '/assets/2016%20bmw%20330i%20Xdrive/2016%20bmw%20330i%20Xdrive%201.jpeg';
@@ -75,6 +76,7 @@ fbq('track', 'PageView');`}
         </noscript>
         {/* End Meta Pixel Code */}
         <ChristmasSnow />
+        <OfferPopup />
         {children}
       </body>
     </html>

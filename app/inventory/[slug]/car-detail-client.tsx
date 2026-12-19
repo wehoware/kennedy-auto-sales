@@ -120,7 +120,7 @@ export default function CarDetailClient({ item, recommended }: { item: Inventory
       : [];
   const carfaxUrl = item.attributes?.carfax_url;
   const vehicleBadges = getVehicleBadges(item.attributes?.vin);
-  const deal = getVehicleDiscount(item.attributes?.vin, item.price);
+  const deal = getVehicleDiscount(item.attributes?.vin, item.price, item.attributes?.deal_price);
   const formatMoney = (n: number) =>
     new Intl.NumberFormat('en-CA', { style: 'currency', currency: item.currency || 'CAD', maximumFractionDigits: 0 }).format(n);
   const selected = mounted && isInCompare(item.id);

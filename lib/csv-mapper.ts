@@ -69,9 +69,14 @@ function mapRowToInventoryItem(row: CsvRow): InventoryItem {
   const photos = parsePhotos(row.PHOTOS);
   const thumbnail = photos[0]?.url || null;
   const price = row.LISTPRICE ? parseFloat(row.LISTPRICE) : null;
-  const certText = `${row.FEEDWORDS || ""} ${row.TITLE || ""} ${row.INVENTORYTYPE || ""}`.toLowerCase();
-  const certified = /\bcertified\b/.test(certText);
+  const certField = (row.CERTASIS || row["CERT/AS-IS"] || row.CERT_AS_IS || row.CERTIFIED || "").toLowerCase();
+  const certText = `${certField} ${row.FEEDWORDS || ""} ${row.TITLE || ""} ${row.INVENTORYTYPE || ""}`.toLowerCase();
+  const certified = /\bcertified\b|\bcert\b/.test(certText);
   const asIs = /\bas[\s-]?is\b/.test(certText);
+  const dealMatch = `${row.FEEDWORDS || ""} ${row.TITLE || ""} ${row.DESCRIPTION || ""}`.match(/\b(?:deal|sale|special)\s*[:=]\s*\$?([\d,]+)/i);
+  const feedDealPrice = dealMatch ? parseFloat(dealMatch[1].replace(/,/g, "")) : NaN;
+  const salePrice = row.SALEPRICE ? parseFloat(row.SALEPRICE.replace(/[^0-9.]/g, "")) : NaN;
+  const dealPrice = !isNaN(salePrice) && salePrice > 0 ? salePrice : feedDealPrice;
 
   return {
     id: vin || stock,
@@ -116,6 +121,7 @@ function mapRowToInventoryItem(row: CsvRow): InventoryItem {
       carfax_url: row.ACCHISTLINK || undefined,
       certified: certified ? "yes" : undefined,
       as_is: asIs ? "yes" : undefined,
+      deal_price: !isNaN(dealPrice) && dealPrice > 0 ? String(dealPrice) : undefined,
     },
     images: photos.length > 0 ? photos : null,
     videos: null,
