@@ -312,7 +312,7 @@ export default function TradeInEstimator() {
               <span className="tradein-result-label">Estimated Trade-In Value</span>
               <div className="tradein-result-range">
                 <span className="tradein-result-low">{formatCurrency(estimate.low)}</span>
-                <span className="tradein-result-dash">–</span>
+                <span className="tradein-result-dash">-</span>
                 <span className="tradein-result-high">{formatCurrency(estimate.high)}</span>
               </div>
               <div className="tradein-result-mid">

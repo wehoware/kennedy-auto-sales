@@ -17,7 +17,7 @@ const ContactForm = dynamic(() => import('../../components/ContactForm'), {
 });
 
 export const metadata: Metadata = {
-  title: 'Contact — Kennedy Auto Sales',
+  title: 'Contact',
   description: 'Get in touch with Kennedy Auto Sales in Scarborough, Ontario. Visit our showroom, call, or send us a message.',
   alternates: {
     canonical: '/contact',
@@ -86,8 +86,8 @@ export default function ContactPage() {
               <div>
                 <span className="contact-card-label">Hours</span>
                 <span className="contact-card-value">
-                  Mon–Fri: 9:00 AM – 7:00 PM<br />
-                  Saturday: 9:00 AM – 5:00 PM<br />
+                  Mon-Fri: 9:00 AM - 7:00 PM<br />
+                  Saturday: 9:00 AM - 5:00 PM<br />
                   Sunday: Closed
                 </span>
               </div>

@@ -3,13 +3,34 @@ import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { SITE_URL } from '../lib/site';
+import JsonLd from '../components/JsonLd';
+import { autoDealerSchema } from '../lib/seo-schema';
+
+const defaultOgImage = '/assets/2016%20bmw%20330i%20Xdrive/2016%20bmw%20330i%20Xdrive%201.jpeg';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Kennedy Auto Sales — Trusted Car Dealership in Scarborough, Ontario | New & Used Vehicles',
-  description: 'Kennedy Auto Sales in Scarborough, Ontario — your trusted dealership for new and certified pre-owned vehicles. Browse inventory, get instant financing, trade-in valuation, and drive home today.',
+  title: {
+    default: 'Kennedy Auto Sales | Quality Used Cars in Scarborough, Ontario',
+    template: '%s | Kennedy Auto Sales',
+  },
+  description: 'Quality pre-owned vehicles in Scarborough, ON. Browse live inventory with CARFAX history reports, estimate payments, value your trade-in, and book a test drive at 1425 Kennedy Rd.',
   alternates: {
     canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_CA',
+    siteName: 'Kennedy Auto Sales',
+    title: 'Kennedy Auto Sales | Quality Used Cars in Scarborough, Ontario',
+    description: 'Quality pre-owned vehicles in Scarborough, ON. CARFAX reports, financing estimates, trade-in valuation. Visit us at 1425 Kennedy Rd.',
+    images: [{ url: defaultOgImage, width: 1200, height: 630, alt: 'Kennedy Auto Sales, used car dealership in Scarborough' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Kennedy Auto Sales | Quality Used Cars in Scarborough, Ontario',
+    description: 'Quality pre-owned vehicles in Scarborough, ON. CARFAX reports, financing estimates, trade-in valuation. Visit us at 1425 Kennedy Rd.',
+    images: [defaultOgImage],
   },
 };
 
@@ -34,8 +55,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body>
+        <JsonLd schema={autoDealerSchema()} />
         {/* Meta Pixel Code */}
-        <Script id="meta-pixel" strategy="beforeInteractive">
+        <Script id="meta-pixel" strategy="afterInteractive">
           {`!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};

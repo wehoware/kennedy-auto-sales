@@ -15,15 +15,22 @@ export default function EventCard() {
       .catch(() => {});
   }, []);
 
-  const title = car?.title || "Ford Bronco Sport";
+  const title = car?.title || "Featured Inventory";
   const yearMatch = title.match(/\b(19|20)\d{2}\b/);
-  const year = car?.attributes?.year || yearMatch?.[0] || "2025";
-  const condition = car?.attributes?.condition || "Certified Pre-Owned";
+  const year = car?.attributes?.year || yearMatch?.[0] || "";
+  const condition = car?.attributes?.condition || "Used";
   const thumbnail = car?.thumbnail || "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=560&q=80";
-  const altText = car?.thumbnail_alt || `${title} — premium SUV inventory`;
+  const altText = car?.thumbnail_alt || `${title}, pre-owned vehicle inventory`;
   const price = car?.price
-    ? new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 }).format(car.price)
-    : "$38,900";
+    ? `Starting at ${new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 }).format(car.price)}`
+    : "Browse live inventory";
+  const mileage = car?.attributes?.mileage;
+  const mileageNum = mileage ? Number(mileage.replace(/[^\d]/g, "")) : NaN;
+  const conditionSub = mileage
+    ? `${Number.isNaN(mileageNum) ? mileage.replace(/\s*km\s*$/i, "") : mileageNum.toLocaleString("en-CA")} km`
+    : car?.attributes?.carfax_url
+      ? "CARFAX report available"
+      : "Quality pre-owned";
   const status = car ? (car.quantity > 0 ? "In Stock" : "Out of Stock") : "In Stock";
 
   return (
@@ -36,27 +43,19 @@ export default function EventCard() {
           <img src={thumbnail} alt={altText} fetchPriority="high" decoding="async" />
           <div className="ec-img-shade" />
           <div className="ec-img-top">
-            <span className="ec-time-pill">{year} Model</span>
+            {year && <span className="ec-time-pill">{year} Model</span>}
             <span className="ec-home-pill"><span className={`home-dot${car && car.quantity <= 0 ? " out-of-stock" : ""}`} />{status}</span>
           </div>
           <div className="ec-img-bottom">
             <h3 className="ec-title">{title}</h3>
-            <p className="ec-date">Starting at {price}</p>
+            <p className="ec-date">{price}</p>
           </div>
         </div>
         <div className="ec-organizer">
           <div className="org-av grad-1" />
           <div className="org-info">
             <span className="org-name">{condition}</span>
-            <span className="org-role">150-point inspection</span>
-          </div>
-          <div className="ec-players">
-            <div className="av-stack">
-              <div className="mini-av grad-2" />
-              <div className="mini-av grad-3" />
-              <div className="mini-av grad-4" />
-            </div>
-            <span className="plus-badge">+12</span>
+            <span className="org-role">{conditionSub}</span>
           </div>
         </div>
         <div className="ec-venue">

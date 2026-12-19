@@ -11,7 +11,7 @@ const STEPS = [
       </svg>
     ),
     title: "Browse",
-    desc: "Search 12,000+ vehicles with smart filters for make, body type, price, fuel, and location.",
+    desc: "Search our live inventory with smart filters for make, body type, price, and fuel.",
     link: "/inventory",
     linkLabel: "Start Browsing",
   },
@@ -33,9 +33,9 @@ const STEPS = [
       </svg>
     ),
     title: "Finance",
-    desc: "Get pre-approved in 60 seconds. Customize your down payment, term, and monthly budget.",
-    link: "/contact",
-    linkLabel: "Get Pre-Approved",
+    desc: "Estimate your payment in seconds. Customize your down payment, term, and monthly budget.",
+    link: "/#finance-calculator",
+    linkLabel: "Calculate Payments",
   },
   {
     icon: (
@@ -45,7 +45,7 @@ const STEPS = [
     ),
     title: "Trade-In",
     desc: "Value your current vehicle instantly and apply it toward your new purchase.",
-    link: "/contact",
+    link: "/#trade-in-estimator",
     linkLabel: "Value Your Trade",
   },
   {
@@ -55,7 +55,7 @@ const STEPS = [
       </svg>
     ),
     title: "Inspect",
-    desc: "Every vehicle undergoes a 150-point inspection. Schedule a test drive or request a video walkthrough.",
+    desc: "CARFAX history reports are included on select vehicles. Schedule a test drive or request a video walkthrough.",
     link: "/contact",
     linkLabel: "Book Test Drive",
   },
@@ -66,7 +66,7 @@ const STEPS = [
       </svg>
     ),
     title: "Drive Home",
-    desc: "Complete paperwork online and get free home delivery. Hit the road the same day.",
+    desc: "Finalize paperwork at our showroom and ask us about delivery options in the GTA.",
     link: "/contact",
     linkLabel: "Schedule Delivery",
   },
@@ -100,7 +100,7 @@ export default function BuyingJourneyTimeline() {
       <div className="journey-header">
         <span className="section-eyebrow">THE EXPERIENCE</span>
         <h2 className="journey-heading">Your Car Buying Journey</h2>
-        <p className="journey-subtitle">From browsing to driving home — a seamless, transparent process designed around you.</p>
+        <p className="journey-subtitle">From browsing to driving home, a seamless, transparent process designed around you.</p>
       </div>
 
       <div className="journey-timeline">

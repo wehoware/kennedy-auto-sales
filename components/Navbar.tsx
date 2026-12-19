@@ -42,7 +42,7 @@ export default function Navbar() {
       <div className="navbar-header-wrap">
         {isHome && (
           <div className="top-banner">
-            <span className="top-banner-text">Shop 300,000+ cars to find your best deal</span>
+            <a href="/#holiday-deals" className="top-banner-text">❄ Holiday Specials, limited-time savings on select vehicles</a>
           </div>
         )}
         <nav className="navbar" id="navbar">
@@ -50,14 +50,13 @@ export default function Navbar() {
           <div className="nav-links" style={isHome ? undefined : { opacity: 1, transform: "none" }}>
             <Link href="/" className="nav-link">Home</Link>
             <Link href="/inventory" className="nav-link">Inventory <span className="nav-blink-dot" /></Link>
-            <Link href="/services" className="nav-link">Services</Link>
             <Link href="/blogs" className="nav-link">Blogs</Link>
             <Link href="/about" className="nav-link">About</Link>
             <Link href="/contact" className="nav-link">Contact</Link>
           </div>
-          <button className="profile-btn glass-pill" style={isHome ? undefined : { opacity: 1, transform: "none" }}>
+          <a href="tel:+14167278067" className="profile-btn glass-pill" style={isHome ? undefined : { opacity: 1, transform: "none" }}>
             <span className="pulse-dot" /> Call Now
-          </button>
+          </a>
           <button
             className="nav-hamburger"
             aria-label="Toggle menu"
@@ -87,14 +86,13 @@ export default function Navbar() {
         <nav className="mobile-menu-links">
           <Link href="/" className="mobile-menu-link">Home</Link>
           <Link href="/inventory" className="mobile-menu-link">Inventory</Link>
-          <Link href="/services" className="mobile-menu-link">Services</Link>
           <Link href="/blogs" className="mobile-menu-link">Blogs</Link>
           <Link href="/about" className="mobile-menu-link">About</Link>
           <Link href="/contact" className="mobile-menu-link">Contact</Link>
         </nav>
-        <button className="mobile-menu-cta">
+        <a href="tel:+14167278067" className="mobile-menu-cta">
           <span className="pulse-dot" /> Call Now
-        </button>
+        </a>
       </aside>
     </>
   );

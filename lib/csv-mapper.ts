@@ -69,6 +69,9 @@ function mapRowToInventoryItem(row: CsvRow): InventoryItem {
   const photos = parsePhotos(row.PHOTOS);
   const thumbnail = photos[0]?.url || null;
   const price = row.LISTPRICE ? parseFloat(row.LISTPRICE) : null;
+  const certText = `${row.FEEDWORDS || ""} ${row.TITLE || ""} ${row.INVENTORYTYPE || ""}`.toLowerCase();
+  const certified = /\bcertified\b/.test(certText);
+  const asIs = /\bas[\s-]?is\b/.test(certText);
 
   return {
     id: vin || stock,
@@ -111,6 +114,8 @@ function mapRowToInventoryItem(row: CsvRow): InventoryItem {
       stock_number: stock || undefined,
       trim: row.TRIM || undefined,
       carfax_url: row.ACCHISTLINK || undefined,
+      certified: certified ? "yes" : undefined,
+      as_is: asIs ? "yes" : undefined,
     },
     images: photos.length > 0 ? photos : null,
     videos: null,

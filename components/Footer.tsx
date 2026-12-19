@@ -20,16 +20,16 @@ export default function Footer() {
             <div className="footer-col">
               <span className="footer-col-title">Inventory</span>
               <Link href="/inventory" className="footer-link">Browse All Vehicles</Link>
-              <Link href="/inventory" className="footer-link">New Cars</Link>
-              <Link href="/inventory" className="footer-link">Certified Pre-Owned</Link>
+              <Link href="/inventory" className="footer-link">CARFAX Reports</Link>
+              <Link href="/#trade-in-estimator" className="footer-link">Value Your Trade</Link>
               <Link href="/compare" className="footer-link">Compare Vehicles</Link>
             </div>
             <div className="footer-col">
               <span className="footer-col-title">Services</span>
-              <Link href="/services" className="footer-link">Financing</Link>
-              <Link href="/services" className="footer-link">Trade-In Valuation</Link>
-              <Link href="/services" className="footer-link">Schedule Test Drive</Link>
-              <Link href="/services" className="footer-link">Home Delivery</Link>
+              <Link href="/#finance-calculator" className="footer-link">Financing</Link>
+              <Link href="/#trade-in-estimator" className="footer-link">Trade-In Valuation</Link>
+              <Link href="/contact" className="footer-link">Schedule Test Drive</Link>
+              <Link href="/contact" className="footer-link">Home Delivery</Link>
             </div>
             <div className="footer-col">
               <span className="footer-col-title">Company</span>
@@ -58,13 +58,6 @@ export default function Footer() {
               <span className="sep">·</span>
               <a href="#" className="legal-link">Cookies</a>
             </div>
-          </div>
-          <div className="footer-ph-badge">
-            <svg width="16" height="16" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="120" cy="120" r="120" fill="#DA552F" />
-              <path d="M138 120h-28V90h28a15 15 0 010 30zm0-50h-48v100h20v-30h28a35 35 0 000-70z" fill="#fff" />
-            </svg>
-            <span>Best Dealer Award 2025</span>
           </div>
           <div className="footer-cities">
             <span className="cities-label">SERVING THE GTA</span>

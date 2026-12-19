@@ -393,7 +393,7 @@ export default function CarScene() {
           onUpdate: (self) => {
             if (!car || isDragging) return;
             const t = self.progress;
-            // Simple fade out on all devices — no pop-out
+            // Simple fade out on all devices; no pop-out
             car.position.x = SECTIONS.how.x;
             car.position.y = SECTIONS.how.y;
             car.scale.setScalar(lerp(baseScale * SECTIONS.how.scale, 0, easeInOut(t)));
