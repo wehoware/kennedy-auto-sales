@@ -1,0 +1,9 @@
+[
+  { "title": "2017 BMW 330i xDrive", "price": 10999, "image": "https://wehoware-saas-storage.s3.ca-central-1.amazonaws.com/inventory/429cae02-4e3f-4b2a-b9d1-5cf594fa9482.jpeg" },
+  { "title": "2016 Lexus NX200t", "price": 11999, "image": "https://wehoware-saas-storage.s3.ca-central-1.amazonaws.com/inventory/22210b3c-3b1f-462c-bec8-b6abf6855e58.jpeg" },
+  { "title": "2017 Honda HR-V", "price": 10499, "image": "https://wehoware-saas-storage.s3.ca-central-1.amazonaws.com/inventory/6293d1f4-1005-4dbd-93c4-c4fa8421dfd4.jpeg" },
+  { "title": "2019 Nissan Sentra SV", "price": 9999, "image": "https://wehoware-saas-storage.s3.ca-central-1.amazonaws.com/inventory/bbc693ba-1888-45a7-a7d9-a418d6977c9c.jpeg" },
+  { "title": "2016 Nissan Maxima", "price": 8999, "image": "https://wehoware-saas-storage.s3.ca-central-1.amazonaws.com/inventory/75324c9f-91e5-43a7-ad00-90b90a052bf8.jpeg" },
+  { "title": "2016 Nissan Altima", "price": 8499, "image": "https://wehoware-saas-storage.s3.ca-central-1.amazonaws.com/inventory/22f0b625-7fbe-48ff-8ebd-f0fa396f1a82.jpeg" },
+  { "title": "2013 Honda Civic Coupe EX-L", "price": 8499, "image": "https://wehoware-saas-storage.s3.ca-central-1.amazonaws.com/inventory/04e3e8b8-9898-4555-a758-5cf7d3159f5b.jpeg" }
+]

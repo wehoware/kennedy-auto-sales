@@ -22,10 +22,10 @@ export function getVehicleDiscount(
   const entry = map[vin.toUpperCase()];
   const feed = typeof feedDealPrice === "string" ? parseFloat(feedDealPrice) : feedDealPrice;
   const dealPrice =
-    entry && typeof entry.dealPrice === "number" && entry.dealPrice > 0
-      ? entry.dealPrice
-      : feed && feed > 0
-        ? feed
+    feed && feed > 0
+      ? feed
+      : entry && typeof entry.dealPrice === "number" && entry.dealPrice > 0
+        ? entry.dealPrice
         : null;
   if (!dealPrice) return null;
   const savings = listPrice ? Math.max(0, listPrice - dealPrice) : 0;

@@ -12,8 +12,18 @@ import EventCard from '../components/EventCard';
 import MobileDragToggle from '../components/MobileDragToggle';
 import OfferSection from '../components/OfferSection';
 import HolidayDeals from '../components/HolidayDeals';
+import RecentlySold from '../components/RecentlySold';
+import { getInventoryItems } from '../lib/data.server';
 
-export default function Home() {
+export default async function Home() {
+  const feedSold = await getInventoryItems()
+    .then((items) =>
+      items
+        .filter((v) => /sold/i.test(v.status || ''))
+        .map((v) => ({ title: v.title, price: v.price, image: v.thumbnail }))
+    )
+    .catch(() => []);
+
   return (
     <>
       <div className="noise-overlay" />
@@ -144,6 +154,7 @@ export default function Home() {
       <OfferSection />
       <HolidayDeals />
       <HomeInventory />
+      <RecentlySold feedSold={feedSold} />
       <FinanceCalculator />
       <HomeBlogs />
       <TradeInEstimator />

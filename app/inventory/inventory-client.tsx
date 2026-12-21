@@ -131,6 +131,7 @@ export default function InventoryClient({ initialVehicles, initialError = null }
 
   const filtered = useMemo(() => {
     let result = allVehicles.filter((v) => {
+      if (/sold/i.test(v.status || '')) return false;
       if (filters.search) {
         const q = filters.search.toLowerCase();
         const haystack = `${v.title} ${v.attributes?.make || ''} ${v.attributes?.model || ''} ${v.attributes?.body_type || ''} ${v.attributes?.fuel_type || ''}`.toLowerCase();

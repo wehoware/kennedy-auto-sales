@@ -5458,6 +5458,85 @@ a.contact-card-value:hover { text-decoration: underline; text-underline-offset: 
   height: 4px;
   background: repeating-linear-gradient(90deg, #b91c1c 0 14px, #ffffff 14px 28px);
 }
+/* Recently Sold strip */
+.sold-section {
+  position: relative;
+  padding: 4.5rem 1.5rem;
+  background: #10151c;
+  overflow: hidden;
+}
+.sold-inner { max-width: 1200px; margin: 0 auto; }
+.sold-eyebrow { color: #f87171; }
+.sold-title { color: #fff; }
+.sold-sub { color: rgba(255,255,255,0.72); max-width: 560px; margin-bottom: 2rem; }
+.sold-strip {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.75rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(248,113,113,0.4) transparent;
+}
+.sold-card {
+  flex: 0 0 260px;
+  scroll-snap-align: start;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+.sold-card-img {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.sold-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(0.5) brightness(0.85);
+}
+.sold-stamp {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-10deg);
+  border: 3px solid #ef4444;
+  color: #f87171;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  padding: 0.25rem 0.9rem;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.45);
+  text-transform: uppercase;
+}
+.sold-card-body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.sold-card-title { font-size: 0.92rem; font-weight: 700; color: #fff; line-height: 1.3; }
+.sold-card-price { font-size: 0.78rem; color: rgba(255,255,255,0.6); }
+.sold-cta-card {
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  background: rgba(220,38,38,0.1);
+  border: 1px dashed rgba(248,113,113,0.45);
+  transition: background 0.2s ease;
+}
+.sold-cta-card:hover { background: rgba(220,38,38,0.2); }
+.sold-cta-title { color: #fff; font-weight: 700; font-size: 0.95rem; }
+.sold-cta-sub { color: rgba(255,255,255,0.65); font-size: 0.8rem; }
+.sold-cta-link { color: #f87171; font-weight: 700; font-size: 0.85rem; margin-top: 0.4rem; }
+.sold-count { margin-top: 1.25rem; font-size: 0.78rem; color: rgba(255,255,255,0.45); }
+
 /* Offer section on homepage */
 .offer-section {
   position: relative;
