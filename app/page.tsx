@@ -20,7 +20,7 @@ export default async function Home() {
     .then((items) =>
       items
         .filter((v) => /sold/i.test(v.status || ''))
-        .map((v) => ({ title: v.title, price: v.price, image: v.thumbnail }))
+        .map((v) => ({ title: v.title, price: v.price, image: v.thumbnail, href: `/inventory/${v.slug}` }))
     )
     .catch(() => []);
 

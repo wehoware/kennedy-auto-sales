@@ -5513,6 +5513,54 @@ a.contact-card-value:hover { text-decoration: underline; text-underline-offset: 
   background: rgba(0,0,0,0.45);
   text-transform: uppercase;
 }
+.sold-card-noimg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.28);
+  background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+}
+.sold-stamp-detail {
+  font-size: 1.6rem;
+  letter-spacing: 6px;
+  padding: 0.4rem 1.4rem;
+  border-width: 4px;
+  pointer-events: none;
+  z-index: 3;
+}
+.sold-status-chip {
+  display: inline-block;
+  background: #b91c1c;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  padding: 0.35rem 0.95rem;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+.sold-detail-price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #f87171;
+}
+.sold-detail-noimg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  color: rgba(15,23,42,0.18);
+  min-height: 320px;
+  background: linear-gradient(135deg, rgba(15,23,42,0.05), rgba(15,23,42,0.02));
+}
+.sold-detail-noimg-note {
+  font-size: 0.85rem;
+  color: rgba(15,23,42,0.45);
+  letter-spacing: 0.4px;
+}
 .sold-card-body {
   padding: 0.9rem 1rem 1rem;
   display: flex;

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getCanonicalUrl } from '../lib/site';
 import { getInventoryItems, getBlogs } from '../lib/data.server';
+import { getSoldVehicles } from '../lib/sold';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,5 +36,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     )
     .catch(() => []);
 
-  return [...staticRoutes, ...vehicles, ...blogs];
+  const sold: MetadataRoute.Sitemap = getSoldVehicles().map((v) => ({
+    url: getCanonicalUrl(`/sold/${v.slug}`),
+    changeFrequency: 'yearly' as const,
+    priority: 0.4,
+  }));
+
+  return [...staticRoutes, ...vehicles, ...blogs, ...sold];
 }

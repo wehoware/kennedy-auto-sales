@@ -98,6 +98,62 @@ export function vehicleSchema(item: InventoryDetailItem) {
   };
 }
 
+
+export function soldVehicleSchema(vehicle: {
+  slug: string;
+  title: string;
+  price?: number | null;
+  images: string[];
+  year?: string;
+  make?: string;
+  model?: string;
+  bodyType?: string;
+  exteriorColor?: string;
+  transmission?: string;
+  drivetrain?: string;
+  doors?: string;
+  seats?: string;
+  vin?: string;
+  stock?: string;
+  odometer?: string;
+}) {
+  const mileageNum = vehicle.odometer ? Number(vehicle.odometer.replace(/[^\d]/g, "")) : NaN;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Car",
+    name: vehicle.title,
+    url: getCanonicalUrl(`/sold/${vehicle.slug}`),
+    image: vehicle.images.length ? vehicle.images : undefined,
+    brand: vehicle.make ? { "@type": "Brand", name: vehicle.make } : undefined,
+    model: vehicle.model,
+    vehicleModelDate: vehicle.year,
+    bodyType: vehicle.bodyType,
+    color: vehicle.exteriorColor,
+    vehicleTransmission: vehicle.transmission,
+    driveWheelConfiguration: vehicle.drivetrain,
+    vehicleIdentificationNumber: vehicle.vin,
+    stockNumber: vehicle.stock,
+    numberOfDoors: vehicle.doors ? Number(vehicle.doors) : undefined,
+    seatingCapacity: vehicle.seats ? Number(vehicle.seats) : undefined,
+    itemCondition: "https://schema.org/UsedCondition",
+    mileageFromOdometer: Number.isNaN(mileageNum)
+      ? undefined
+      : { "@type": "QuantitativeValue", value: mileageNum, unitCode: "KMT" },
+    offers: {
+      "@type": "Offer",
+      price: vehicle.price ?? undefined,
+      priceCurrency: vehicle.price ? "CAD" : undefined,
+      availability: "https://schema.org/SoldOut",
+      url: getCanonicalUrl(`/sold/${vehicle.slug}`),
+      seller: {
+        "@type": "AutoDealer",
+        name: DEALER.name,
+        telephone: DEALER.telephone,
+      },
+    },
+  };
+}
+
 export function breadcrumbSchema(items: { name: string; url: string }[]) {
   return {
     "@context": "https://schema.org",
