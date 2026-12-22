@@ -113,7 +113,6 @@ export function soldVehicleSchema(vehicle: {
   drivetrain?: string;
   doors?: string;
   seats?: string;
-  vin?: string;
   stock?: string;
   odometer?: string;
 }) {
@@ -123,7 +122,9 @@ export function soldVehicleSchema(vehicle: {
     "@type": "Car",
     name: vehicle.title,
     url: getCanonicalUrl(`/sold/${vehicle.slug}`),
-    image: vehicle.images.length ? vehicle.images : undefined,
+    image: vehicle.images.length
+      ? vehicle.images.map((u) => (u.startsWith("http") ? u : `${SITE_URL}${u}`))
+      : undefined,
     brand: vehicle.make ? { "@type": "Brand", name: vehicle.make } : undefined,
     model: vehicle.model,
     vehicleModelDate: vehicle.year,
@@ -131,7 +132,6 @@ export function soldVehicleSchema(vehicle: {
     color: vehicle.exteriorColor,
     vehicleTransmission: vehicle.transmission,
     driveWheelConfiguration: vehicle.drivetrain,
-    vehicleIdentificationNumber: vehicle.vin,
     stockNumber: vehicle.stock,
     numberOfDoors: vehicle.doors ? Number(vehicle.doors) : undefined,
     seatingCapacity: vehicle.seats ? Number(vehicle.seats) : undefined,

@@ -68,7 +68,6 @@ export default async function SoldDetailPage({ params }: Props) {
     { label: 'Doors', value: vehicle.doors || 'N/A' },
     { label: 'Seats', value: vehicle.seats || 'N/A' },
     { label: 'Condition', value: vehicle.condition || 'Used' },
-    { label: 'VIN', value: vehicle.vin || 'N/A' },
     { label: 'Stock #', value: vehicle.stock || 'N/A' },
   ].filter((s) => s.value !== 'N/A');
 

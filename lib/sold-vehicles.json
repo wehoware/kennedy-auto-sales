@@ -177,7 +177,18 @@
     "slug": "2015-nissan-pathfinder-sl-4wd",
     "title": "2015 Nissan Pathfinder SL 4WD",
     "price": null,
-    "images": [],
+    "images": [
+      "/assets/sold/pathfinder/1.jpg",
+      "/assets/sold/pathfinder/2.jpg",
+      "/assets/sold/pathfinder/3.jpg",
+      "/assets/sold/pathfinder/4.jpg",
+      "/assets/sold/pathfinder/5.jpg",
+      "/assets/sold/pathfinder/6.jpg",
+      "/assets/sold/pathfinder/7.jpg",
+      "/assets/sold/pathfinder/8.jpg",
+      "/assets/sold/pathfinder/9.jpg",
+      "/assets/sold/pathfinder/10.jpg"
+    ],
     "description": "<p>This 2015 Nissan Pathfinder SL 4WD has been sold. Finished in white with 169,895 km, this AWD 7-passenger SUV featured a smooth automatic transmission and a powerful V6 engine.</p>",
     "year": "2015",
     "make": "Nissan",
@@ -189,7 +200,6 @@
     "cylinders": "6",
     "exteriorColor": "White",
     "odometer": "169,895 km",
-    "vin": "5N1AR2MM7FC613321",
     "stock": "TRD2",
     "asIs": true
   }
