@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "popupEnabled": true,
+  "eyebrow": "\ud83c\udf84 CHRISTMAS SPECIAL OFFER",
+  "headline": "Free Winter Tires or 1-Year Warranty",
+  "subline": "With every car purchase over $15,000 before tax. Your choice: free winter tires or a 1-year warranty, on us.",
+  "note": "Visit us at 1425 Kennedy Rd, Kennedy & Ellesmere, Scarborough.",
+  "image": "/assets/offer.jpeg",
+  "imageAlt": "Christmas Special Offer: free winter tires or 1-year warranty with every car purchase over $15,000 before tax at Kennedy Auto Sales, 1425 Kennedy Rd, Scarborough",
+  "ariaLabel": "Christmas special offer"
+}

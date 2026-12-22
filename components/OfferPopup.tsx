@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import offer from "../lib/offer.json";
 
 const STORAGE_KEY = "kas-offer-seen";
 const SHOW_DELAY_MS = 1200;
 
-export default function OfferPopup() {
+function OfferPopupInner() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -40,7 +41,7 @@ export default function OfferPopup() {
       className="offer-overlay"
       role="dialog"
       aria-modal="true"
-      aria-label="Christmas special offer"
+      aria-label={offer.ariaLabel}
       onClick={close}
     >
       <div className="offer-modal" onClick={(e) => e.stopPropagation()}>
@@ -48,8 +49,8 @@ export default function OfferPopup() {
           ✕
         </button>
         <img
-          src="/assets/offer.jpeg"
-          alt="Christmas Special Offer: free winter tires with every car purchase over $10,000 before tax"
+          src={offer.image}
+          alt={offer.imageAlt}
           className="offer-img"
         />
         <div className="offer-actions">
@@ -63,4 +64,9 @@ export default function OfferPopup() {
       </div>
     </div>
   );
+}
+
+export default function OfferPopup() {
+  if (!offer.enabled || !offer.popupEnabled) return null;
+  return <OfferPopupInner />;
 }
